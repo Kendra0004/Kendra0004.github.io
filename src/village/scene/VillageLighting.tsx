@@ -6,8 +6,8 @@ import { useSeasonConfig } from '../season/seasonHooks'
  * gentle ambient base — tuned so the palette stays stylised, not
  * photoreal. Shadow bounds cover the whole map (±55 × ±40 units).
  */
-export function VillageLighting() {
-  const config = useSeasonConfig()
+export function VillageLighting({ night }: { night: boolean }) {
+  const config = useSeasonConfig(night)
   return (
     <group>
       {/* Sky/ground colour bounce */}

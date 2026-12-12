@@ -40,8 +40,8 @@ const SKY_FRAG = /* glsl */ `
   }
 `
 
-export function SkyDome() {
-  const config = useSeasonConfig()
+export function SkyDome({ night }: { night: boolean }) {
+  const config = useSeasonConfig(night)
   const uniforms = useMemo(
     () => ({
       uTop: { value: new THREE.Color(config.skyTop) },
@@ -53,7 +53,8 @@ export function SkyDome() {
     [config.skyTop, config.skyMid, config.skyHorizon, config.sunColor],
   )
   return (
-    <mesh scale={[-1, 1, 1]} frustumCulled={false} renderOrder={-10}>
+    /* name="sky-dome" is the tap router's sky test (VillageGames). */
+    <mesh name="sky-dome" scale={[-1, 1, 1]} frustumCulled={false} renderOrder={-10}>
       <sphereGeometry args={[420, 32, 16]} />
       <shaderMaterial
         vertexShader={SKY_VERT}

@@ -73,8 +73,8 @@ function ridgePosition(line: number): [number, number, number] {
   return [line / 2, 0, line / 2]
 }
 
-export function Horizon() {
-  const config = useSeasonConfig()
+export function Horizon({ night }: { night: boolean }) {
+  const config = useSeasonConfig(night)
   // Layer depths: bases overlap the meadow / each other so no gap can
   // open; heights are tuned so peaks stay inside the sky band at the
   // default framing on desktop and leave sky above on mobile.

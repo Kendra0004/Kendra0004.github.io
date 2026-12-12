@@ -73,18 +73,21 @@ function makeRabbits(): RabbitState[] {
   }))
 }
 
-export function Animals() {
+export function Animals({ night }: { night: boolean }) {
   const reduced = useReducedMotion()
   const { target: season } = useSeason()
   // Winter keeps exactly the two circle birds. Spring/Summer add
   // gentle between-tree arcs plus two perch groups; Autumn adds
   // two distant arcs.
+  // Festival night hides the birds.
   const birdList =
-    season === 'winter'
-      ? BIRD_CIRCLES
-      : season === 'spring' || season === 'summer'
-        ? [...SEASONAL_BIRDS[season], ...BIRD_PERCHES]
-        : SEASONAL_BIRDS[season]
+    night
+      ? []
+      : season === 'winter'
+        ? BIRD_CIRCLES
+        : season === 'spring' || season === 'summer'
+          ? [...SEASONAL_BIRDS[season], ...BIRD_PERCHES]
+          : SEASONAL_BIRDS[season]
   const rabbitsRef = useRef<RabbitState[]>([])
   const rabbitRefs = useRef<(THREE.Group | null)[]>([])
   const catRef = useRef<THREE.Group>(null)

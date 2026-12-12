@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   Map,
@@ -14,11 +14,13 @@ import {
   Trophy,
 } from 'lucide-react'
 import { VillageCanvas3D } from './components/VillageCanvas3D'
+import { detectWebGL } from './render/webgl'
 import { WelcomeScreen } from './components/WelcomeScreen'
 import { SeasonSelector } from './components/SeasonSelector'
 import { SeasonProvider } from './season/SeasonProvider'
 import { SectionPanel } from './SectionPanel'
 import { villageLocations } from './locations'
+import { GamesHud } from './games/GamesHud'
 import {
   arrive,
   cancel,
@@ -63,6 +65,10 @@ function VillagePageInner() {
   const [nav, setNav] = useState<Navigation>(() =>
     createNavigation(locationIdFromSearch(search)),
   )
+
+  /* Mini games: festival toggle. */
+  const [festivalOn, setFestivalOn] = useState(false)
+  const webgl = useMemo(() => detectWebGL(), [])
 
   const navRef = useRef(nav)
   useEffect(() => {
@@ -146,14 +152,21 @@ function VillagePageInner() {
         onHover={setHoverId}
         onArrive={handleArrive}
         onReturnEnd={handleReturnEnd}
+        festivalOn={festivalOn}
       />
 
       {/* HUD: top bar */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3">
-        <div className="pointer-events-auto flex items-center gap-3">
+        <div className="pointer-events-auto flex flex-col items-start gap-2">
           <span className="panel-pixel bg-paper/95 px-3 py-2 text-pixel text-sm text-ink">
             {SITE_NAME}
           </span>
+          <GamesHud
+            hidden={panelOpen}
+            webgl={webgl}
+            festivalOn={festivalOn}
+            onToggleFestival={() => setFestivalOn((on) => !on)}
+          />
         </div>
 
         <div className="pointer-events-auto flex items-center gap-3">

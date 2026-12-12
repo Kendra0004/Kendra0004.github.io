@@ -9,6 +9,8 @@ import {
 } from '../scene/villagerRoutes'
 import { SeasonContext } from '../season/seasonHooks'
 import { villageLocations } from '../locations'
+import { detectWebGL } from '../render/webgl'
+import { useReducedMotion } from '../../state/useReducedMotion'
 
 /**
  * The active village renderer: a full-viewport React Three Fiber
@@ -33,21 +35,8 @@ export interface VillageCanvas3DProps {
   onHover: (id: string | null) => void
   onArrive: () => void
   onReturnEnd: () => void
-}
-
-/** Feature-detect WebGL without throwing in jsdom/old browsers. */
-function detectWebGL(): boolean {
-  try {
-    if (typeof document === 'undefined') return false
-    const canvas = document.createElement('canvas')
-    const gl =
-      canvas.getContext('webgl2') ??
-      canvas.getContext('webgl') ??
-      canvas.getContext('experimental-webgl')
-    return gl !== null
-  } catch {
-    return false
-  }
+  /** Mini games (optional — standalone renders default to off). */
+  festivalOn?: boolean
 }
 
 export function VillageCanvas3D(props: VillageCanvas3DProps) {
@@ -61,7 +50,15 @@ export function VillageCanvas3D(props: VillageCanvas3DProps) {
      without a provider) for the seasonal bird counts. */
   const seasonCtx = useContext(SeasonContext)
   const season = seasonCtx?.target ?? 'winter'
-  const animalCount = RABBIT_SPOTS.length + 1 + birdCountForSeason(season)
+  /* The festival's night hides the birds (and no bird count is
+     reported on the canvas while night is on). */
+  const reduced = useReducedMotion()
+  const night = (props.festivalOn ?? false) && !reduced
+  const animalCount = RABBIT_SPOTS.length + 1 + (night ? 0 : birdCountForSeason(season))
+  /* The boat and the walking villagers are hidden during festival
+     night, so their dataset counts drop to 0. */
+  const boatVisible = !night
+  const walkerCount = boatVisible ? selectWalkerRoutes(isSmallScreen()).length : 0
 
   /* Debug/e2e dataset hooks — layout effect so the attributes flip in
      the SAME task as the commit that changes the phase (a passive
@@ -73,10 +70,10 @@ export function VillageCanvas3D(props: VillageCanvas3DProps) {
     if (!el) return
     el.dataset.state = phase
     el.dataset.hover = hoverId ?? ''
-    el.dataset.walkers = String(selectWalkerRoutes(isSmallScreen()).length)
-    el.dataset.boat = '1'
+    el.dataset.walkers = String(walkerCount)
+    el.dataset.boat = String(boatVisible ? 1 : 0)
     el.dataset.animals = String(animalCount)
-  }, [phase, hoverId, animalCount])
+  }, [phase, hoverId, animalCount, walkerCount, boatVisible])
 
   if (!webgl) return <VillageFallback {...props} />
 
@@ -101,9 +98,10 @@ export function VillageCanvas3D(props: VillageCanvas3DProps) {
           // Life counts, written at creation (the mount layout effect
           // above can run before the canvas exists — onCreated is the
           // guaranteed-after hook). Same values, idempotent.
-          el.dataset.walkers = String(selectWalkerRoutes(isSmallScreen()).length)
-          el.dataset.boat = '1'
+          el.dataset.walkers = String(walkerCount)
+          el.dataset.boat = String(boatVisible ? 1 : 0)
           el.dataset.animals = String(animalCount)
+          el.dataset.lanterns = '0'
           canvasRef.current = el
         }}
       >
@@ -115,6 +113,7 @@ export function VillageCanvas3D(props: VillageCanvas3DProps) {
           onReturnEnd={props.onReturnEnd}
           canvasRef={canvasRef}
           btnRefs={btnRefs}
+          festivalOn={props.festivalOn ?? false}
         />
       </Canvas>
 

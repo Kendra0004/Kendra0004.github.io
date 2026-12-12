@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { DEFAULT_SEASON, type Season } from './seasonTypes'
-import { SEASON_CONFIG, blendConfig, type SeasonConfig } from './seasonConfig'
+import { SEASON_CONFIG, blendConfig, resolveConfig, type SeasonConfig } from './seasonConfig'
 
 /**
  * Shared season state (context + hooks). Kept free of components so
@@ -26,12 +26,14 @@ export const SeasonContext = createContext<SeasonContextValue | null>(null)
  * falls back to the default season instead of throwing, so isolated
  * component renders keep working.
  */
-export function useSeasonConfig(): SeasonConfig {
+export function useSeasonConfig(night = false): SeasonConfig {
   const ctx = useContext(SeasonContext)
-  if (!ctx) return SEASON_CONFIG[DEFAULT_SEASON]
+  if (!ctx) return resolveConfig(SEASON_CONFIG[DEFAULT_SEASON], DEFAULT_SEASON, night)
   const { target, transition } = ctx
-  if (!transition) return SEASON_CONFIG[target]
-  return blendConfig(SEASON_CONFIG[transition.from], SEASON_CONFIG[transition.to], transition.t)
+  const config = !transition
+    ? SEASON_CONFIG[target]
+    : blendConfig(SEASON_CONFIG[transition.from], SEASON_CONFIG[transition.to], transition.t)
+  return resolveConfig(config, target, night)
 }
 
 export function useSeason(): SeasonContextValue {

@@ -198,6 +198,41 @@ export function blendConfig(from: SeasonConfig, to: SeasonConfig, t: number): Se
   }
 }
 
+
+/* ---- Festival night ----
+ * Per-season night sky/lighting targets.
+ * resolveConfig blends each live config toward these (t=0.9), so a
+ * season change while night is on still transitions smoothly. */
+const NIGHT_SKY: Record<Season, { top: string; mid: string; horizon: string; hemi: string }> = {
+  spring: { top: '#16103a', mid: '#2a2258', horizon: '#4a3a72', hemi: '#5a63b0' },
+  summer: { top: '#0c1330', mid: '#16224e', horizon: '#2a3d70', hemi: '#5460a8' },
+  autumn: { top: '#171030', mid: '#33204a', horizon: '#50306e', hemi: '#5a4a9c' },
+  winter: { top: '#0a1128', mid: '#132142', horizon: '#1f3358', hemi: '#4a5fa8' },
+}
+const NIGHT_MOON = '#c9d4ff'
+const NIGHT_UNLIT = '#0d1226'
+
+/** Resolve a config for the festival night (see resolveConfig). */
+export function resolveConfig(config: SeasonConfig, season: Season, night: boolean): SeasonConfig {
+  if (!night) return config
+  const n = NIGHT_SKY[season]
+  return {
+    ...config,
+    skyTop: hexLerp(config.skyTop, n.top, 0.9),
+    skyMid: hexLerp(config.skyMid, n.mid, 0.9),
+    skyHorizon: hexLerp(config.skyHorizon, n.horizon, 0.9),
+    sunColor: hexLerp(config.sunColor, NIGHT_MOON, 0.9),
+    sunIntensity: Math.max(config.sunIntensity * 0.2, 0.15),
+    hemiColor: hexLerp(config.hemiColor, n.hemi, 0.9),
+    hemiIntensity: config.hemiIntensity * 0.4,
+    ambientIntensity: config.ambientIntensity * 0.35,
+    forest: hexLerp(config.forest, NIGHT_UNLIT, 0.8),
+    ridgeNear: hexLerp(config.ridgeNear, NIGHT_UNLIT, 0.8),
+    ridgeMid: hexLerp(config.ridgeMid, NIGHT_UNLIT, 0.8),
+    ridgeFar: hexLerp(config.ridgeFar, NIGHT_UNLIT, 0.8),
+  }
+}
+
 export const SEASON_CONFIG: Record<Season, SeasonConfig> = {
   spring: SPRING_CONFIG,
   summer: SUMMER_CONFIG,

@@ -21,6 +21,8 @@ import { Villagers } from './Villagers'
 import { Animals } from './Animals'
 import { RiverBoat } from './RiverBoat'
 import { isSmallScreen, selectWalkerRoutes } from './villagerRoutes'
+import { VillageGames } from '../games/VillageGames'
+import { useReducedMotion } from '../../state/useReducedMotion'
 
 /**
  * Scene assembly for the Phase 3.2 prototype: environment → terrain →
@@ -36,12 +38,17 @@ export interface VillageSceneProps {
   onReturnEnd: () => void
   canvasRef: RefObject<HTMLCanvasElement | null>
   btnRefs: RefObject<Map<string, HTMLButtonElement>>
+  /** Mini games: festival toggle. */
+  festivalOn: boolean
 }
 
 export function VillageScene(props: VillageSceneProps) {
   /* Five strolling villagers on desktop, three on small screens —
      chosen once per mount (route changes remount the scene). */
   const walkerRoutes = useMemo(() => selectWalkerRoutes(isSmallScreen()), [])
+  /* Festival night (festival on, not reduced motion). */
+  const reduced = useReducedMotion()
+  const night = props.festivalOn && !reduced
 
   return (
     <>
@@ -52,9 +59,9 @@ export function VillageScene(props: VillageSceneProps) {
         onReturnEnd={props.onReturnEnd}
         canvasRef={props.canvasRef}
       />
-      <VillageLighting />
-      <SkyDome />
-      <Horizon />
+      <VillageLighting night={night} />
+      <SkyDome night={night} />
+      <Horizon night={night} />
       {/* Seasonal particles (petals / leaves / snow) — skipped under
           reduced motion. */}
       <SeasonalParticles />
@@ -74,10 +81,18 @@ export function VillageScene(props: VillageSceneProps) {
       <VillageHall />
       <PostOffice />
       {/* Phase 4 life: walking villagers on the paths, small animals
-          on the grass, and the boat drifting the river. */}
-      <Villagers routes={walkerRoutes} />
-      <Animals />
-      <RiverBoat />
+          on the grass, and the boat drifting the river.
+          During the festival night the boat and the people stand
+          still (like the birds). */}
+      {!night && (
+        <>
+          <Villagers routes={walkerRoutes} />
+          <RiverBoat />
+        </>
+      )}
+      <Animals night={night} />
+      {/* Mini games: the tap router for the lantern festival. */}
+      <VillageGames festivalOn={props.festivalOn} />
       <HotspotProjector btnRefs={props.btnRefs} />
     </>
   )

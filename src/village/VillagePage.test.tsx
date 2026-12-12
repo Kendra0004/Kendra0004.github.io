@@ -110,4 +110,11 @@ describe('VillagePage', () => {
     expect(localStorage.getItem('hoshimura-season')).toBe('winter')
     settingsStore.set({ reducedMotionOverride: 'auto' })
   })
+
+  it('game controls are hidden without WebGL (no festival button)', () => {
+    renderVillage()
+
+    // jsdom has no canvas, so the festival toggle stays home…
+    expect(screen.queryByTestId('festival-toggle')).toBeNull()
+  })
 })
