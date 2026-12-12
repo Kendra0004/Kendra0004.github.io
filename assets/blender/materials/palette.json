@@ -1,0 +1,54 @@
+{
+  "comment": "Mirrors src/village/buildings/materials.ts \u2014 sRGB hex values; Blender materials convert to linear on assignment.",
+  "palette": {
+    "MAT_plaster": "#f3ead8",
+    "MAT_plasterWarm": "#ead9c2",
+    "MAT_timber": "#6b4a33",
+    "MAT_timberDark": "#4a3325",
+    "MAT_roof": "#4f5b6b",
+    "MAT_roofEdge": "#3d4753",
+    "MAT_stone": "#a8a29a",
+    "MAT_stoneDark": "#8d8880",
+    "MAT_glass": "#ffe9c4",
+    "MAT_door": "#7a5238",
+    "MAT_lantern": "#f6e7c8",
+    "MAT_path": "#d8b98b",
+    "MAT_woodLight": "#c9a876",
+    "MAT_woodPale": "#e0c9a0",
+    "MAT_postRed": "#c93a2b",
+    "MAT_enamel": "#f5f2ea",
+    "MAT_metal": "#5c5f66",
+    "MAT_metalDark": "#3f4247",
+    "MAT_concrete": "#cfc9bd",
+    "MAT_hedge": "#5f8f5a",
+    "MAT_shingle": "#6b5546",
+    "MAT_postRoof": "#8a5a4a",
+    "MAT_flowerPink": "#f7b6c9",
+    "MAT_flowerYellow": "#f6e27a",
+    "MAT_shrubLight": "#8fc47a",
+    "MAT_shrubDark": "#7ab86a",
+    "MAT_stoneScatter": "#9b958c",
+    "MAT_rail": "#8a8f96",
+    "MAT_ballast": "#9a938a",
+    "MAT_bookRed": "#b5493c",
+    "MAT_bookBlue": "#4a6fa5",
+    "MAT_bookGreen": "#5c8a5a",
+    "MAT_bookOchre": "#c99a3f",
+    "MAT_screen": "#cfe6ff",
+    "MAT_signBlue": "#3d5a80"
+  },
+  "emissive": {
+    "MAT_glass": {
+      "color": "#ffd9a0",
+      "strength": 0.35
+    },
+    "MAT_lantern": {
+      "color": "#ffcf8a",
+      "strength": 0.5
+    },
+    "MAT_screen": {
+      "color": "#9fc8ff",
+      "strength": 0.45
+    }
+  }
+}

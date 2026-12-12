@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
+
+/*
+ * Hoshimura design tokens.
+ * Pastel countryside palette + pixel-art UI primitives.
+ * All colors, fonts and spacing used by components come from here.
+ */
+@theme {
+  /* --- Surfaces --- */
+  --color-paper: #fbf7ef; /* washi paper — default page background */
+  --color-washi: #f3ead8; /* warm off-white panels */
+  --color-ink: #2f2b34; /* primary text */
+  --color-ink-soft: #6b6475; /* secondary text */
+  --color-line: #ddd2bf; /* hairline borders on paper */
+
+  /* --- Accents --- */
+  --color-sakura: #f2b6c6;
+  --color-sakura-deep: #d9789a;
+  --color-indigo: #3f4a8f;
+  --color-indigo-soft: #7b86c7;
+  --color-moss: #7fae6b;
+  --color-moss-deep: #4f7a4a;
+  --color-river: #8ecae6;
+  --color-river-deep: #4f97bd;
+  --color-sun: #f6c453;
+  --color-lantern: #f79463;
+  --color-stone: #b9b1a5;
+  --color-danger: #c25b5b;
+
+  /* --- Typography --- */
+  --font-pixel: 'Silkscreen', ui-monospace, 'Courier New', monospace;
+  --font-body:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  /* --- Pixel-art UI: square corners, hard shadows --- */
+  --radius-pixel: 0px;
+  --shadow-pixel: 3px 3px 0 0 rgb(47 43 52 / 0.18);
+  --shadow-pixel-lg: 5px 5px 0 0 rgb(47 43 52 / 0.22);
+
+  /* --- Breakpoints (explicit, documented) --- */
+  --breakpoint-sm: 40rem; /* mobile  */
+  --breakpoint-md: 48rem; /* tablet  */
+  --breakpoint-lg: 64rem; /* laptop  */
+  --breakpoint-xl: 80rem; /* desktop */
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+  }
+
+  /*
+   * Village homepage: full-screen immersive shell.
+   * 100vh fallback → 100dvh where supported (mobile browser chrome).
+   * While mounted, body must not keep its svh min-height (svh > dvh
+   * would create a phantom vertical scroll) and must not scroll at all.
+   */
+  .village-viewport {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  body:has(.village-viewport) {
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-pixel);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  /* Long-form professional content stays readable: never pixel font. */
+  p,
+  li,
+  td,
+  dd {
+    line-height: 1.65;
+  }
+
+  a {
+    color: var(--color-indigo);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-indigo-soft);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Hard-edged pixel button. */
+  .btn-pixel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-pixel);
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.625rem 1rem;
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-pixel);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease;
+  }
+
+  .btn-pixel:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 rgb(47 43 52 / 0.18);
+    color: var(--color-ink);
+  }
+
+  .btn-pixel:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .btn-pixel:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-pixel--primary {
+    background: var(--color-indigo);
+    color: var(--color-paper);
+  }
+
+  .btn-pixel--primary:hover {
+    color: var(--color-paper);
+  }
+
+  /* Hard-edged panel used for dialogue boxes, cards, modals. */
+  .panel-pixel {
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-pixel-lg);
+  }
+}
+
+@layer utilities {
+  /* Pixel heading helper — use sparingly. */
+  .text-pixel {
+    font-family: var(--font-pixel);
+  }
+
+  /* Respect reduced motion globally. */
+  .motion-safe-none,
+  .motion-safe-none * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# GitHub Pages user site (served at the root domain). Before submitting
+# to search engines, verify ownership in Google Search Console.
+Sitemap: https://kendra0004.github.io/sitemap.xml
