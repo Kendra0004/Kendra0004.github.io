@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Domain set to the GitHub Pages user site (2026-12-12).
+  Static SPA routes only; project detail pages are linked from /projects.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kendra0004.github.io/</loc><priority>1.0</priority></url>
+  <url><loc>https://kendra0004.github.io/about</loc><priority>0.8</priority></url>
+  <url><loc>https://kendra0004.github.io/resume</loc><priority>0.8</priority></url>
+  <url><loc>https://kendra0004.github.io/experience</loc><priority>0.7</priority></url>
+  <url><loc>https://kendra0004.github.io/education</loc><priority>0.7</priority></url>
+  <url><loc>https://kendra0004.github.io/projects</loc><priority>0.9</priority></url>
+  <url><loc>https://kendra0004.github.io/skills</loc><priority>0.6</priority></url>
+  <url><loc>https://kendra0004.github.io/achievements</loc><priority>0.6</priority></url>
+  <url><loc>https://kendra0004.github.io/contact</loc><priority>0.7</priority></url>
+</urlset>

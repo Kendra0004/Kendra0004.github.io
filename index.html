@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hoshimura — an interactive village hiding a professional portfolio. Explore the village or read the résumé." />
+    <meta name="theme-color" content="#fbf7ef" />
+    <!--
+      Content Security Policy (defense in depth — see public/_headers for
+      the full response-header version on hosts that support it).
+      script-src 'self': only bundle files run; style-src allows inline
+      because the loading shell and React inline styles use style attrs;
+      connect-src allows self + Formspree (the optional contact endpoint).
+      'wasm-unsafe-eval' is required by WebAssembly (does not allow JS
+      eval); font-src data: covers Vite-inlined base64 fonts.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hoshimura" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kendra0004.github.io/" />
+    <meta property="og:title" content="Hoshimura — Village Portfolio" />
+    <meta property="og:description" content="An interactive village hiding a professional portfolio. Explore the village or read the résumé." />
+    <meta property="og:image" content="https://kendra0004.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hoshimura — Village Portfolio" />
+    <meta name="twitter:description" content="An interactive village hiding a professional portfolio. Explore the village or read the résumé." />
+    <meta name="twitter:image" content="https://kendra0004.github.io/og.png" />
+    <title>Hoshimura — Pixel-Art Village Portfolio</title>
+    <script type="module" crossorigin src="/assets/index-CjrXjNdf.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BpL4u-F2.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-BUzinzGV.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-0kSYPvel.css">
+  </head>
+  <body>
+    <!--
+      Static first paint: visitors see a branded loading shell in the
+      HTML itself before any JavaScript runs (no blank screen, early
+      LCP). React replaces these children as soon as the app mounts.
+    -->
+    <div id="root">
+      <div
+        style="
+          position: fixed;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(180deg, #f0b7c7 0%, #f8d5cd 55%, #ffeeda 100%);
+          font-family: ui-monospace, 'Courier New', monospace;
+        "
+      >
+        <span
+          style="
+            border: 2px solid #2f2b34;
+            background: #fbf7ef;
+            box-shadow: 5px 5px 0 0 rgb(47 43 52 / 0.22);
+            padding: 0.75rem 1rem;
+            color: #2f2b34;
+            font-size: 0.875rem;
+          "
+        >
+          Loading Hoshimura…
+        </span>
+      </div>
+    </div>
+    <noscript>
+      <p style="padding: 1rem; font-family: system-ui, sans-serif">
+        This site needs JavaScript for the interactive village. The
+        portfolio pages are also available at
+        <a href="/about">/about</a>, <a href="/resume">/resume</a>,
+        <a href="/projects">/projects</a> and
+        <a href="/contact">/contact</a>.
+      </p>
+    </noscript>
+  </body>
+</html>
